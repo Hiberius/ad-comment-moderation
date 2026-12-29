@@ -1,43 +1,24 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
-    <img alt="Ad Comment Moderation: an Agent Skill with a rule engine for hiding spam and scam comments under Facebook and Instagram ads" src="assets/hero-dark.svg" width="100%">
-  </picture>
-</p>
+<p><a href="#install"><picture><source media="(max-width: 767px)" srcset=".github/cover-phone.webp"><img src=".github/cover.webp" width="100%" alt="Let your agent judge the comments. A sheet with three comments. Check my profile is stamped Hide, Shipping took ages is stamped Keep, and the rubber stamp is coming down on Win a free phone."></picture></a></p>
 
-<h1 align="center">Ad Comment Moderation</h1>
+# Moderate the comments under your Facebook and Instagram ads
 
-<p align="center"><b>Moderate the comments under your Facebook and Instagram ads with a rule engine that states a reason for every verdict, keeps honest criticism visible, and resolves where the comments on a dark post actually live.</b></p>
+A skill for your AI agent. It reads the comments under an ad, says which ones are spam and why, and leaves an honest complaint where it is.
 
-<p align="center">
-<a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-2ea44f.svg"></a>
-  <img alt="Python 3.8+" src="https://img.shields.io/badge/python-3.8%2B-3776AB?logo=python&logoColor=white">
-  <img alt="Zero dependencies" src="https://img.shields.io/badge/dependencies-0-6E56CF">
-  <img alt="No network calls" src="https://img.shields.io/badge/network-never-8f9bb8">
-  <img alt="40 tests" src="https://img.shields.io/badge/tests-40%20passing-2ea44f">
-</p>
+<p><picture><source media="(max-width: 767px)" srcset=".github/steps-phone.webp"><img src=".github/steps.webp" width="100%" alt="Three steps: Give your agent the comments, one or a whole file. It gives each one a verdict, and the reason. Nothing is hidden until you say so."></picture></p>
 
-<p align="center">
-  <code>npx skills add Hiberius/ad-comment-moderation</code>
-</p>
+```bash
+npx skills add Hiberius/ad-comment-moderation
+```
 
-<p align="center">
-  <sub>Works with Claude Code, Claude Desktop, Codex, Cursor, Windsurf, OpenClaw and
-  anything else that reads a <code>SKILL.md</code>.</sub>
-</p>
+Works with Claude Code, Claude Desktop, Codex, Cursor and any agent that reads a `SKILL.md`. Python 3.8 or later, no dependencies, no network calls, 48 tests, MIT.
 
----
-
-
-## It decides, it does not just delete
+## What it hides and what it keeps
 
 Most "hide Facebook comments" scripts hide everything new. That buries genuine questions
-and honest criticism along with the spam, which is why the category has the reputation it
-has.
+and honest criticism along with the spam.
 
-Under a lead-gen ad this is not cosmetic. Link drops send your paid traffic to a
-competitor, scam replies impersonate you to people who just gave you their number, and
+Under an ad this costs money. Link drops send the traffic you paid for to a competitor,
+scam replies impersonate you to people who just gave you their number, and
 both sit under the ad for as long as it runs.
 
 ## What it does
@@ -48,25 +29,17 @@ both sit under the ad for as long as it runs.
 | `rules` | The starter rule set as JSON, ready to edit |
 | `explain` | Every rule that ran, in order, and why each one did or did not match |
 
-Seven rule kinds — `keyword`, `regex`, `link`, `contact`, `emoji_spam`, `min_length`,
-`author_allow` — each with an action (`hide`, `flag`, `allow`) and a priority.
-
+There are seven kinds of rule (`keyword`, `regex`, `link`, `contact`, `emoji_spam`,
+`min_length`, `author_allow`), each with an action (`hide`, `flag`, `allow`) and a priority.
 
 ## How it works inside
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/diagram-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/diagram-light.svg">
-    <img alt="How ad comment moderation works: resolve the ad to its page post, then run allow rules first and the seven rule kinds in priority order" src="assets/diagram-dark.svg" width="100%">
-  </picture>
-</p>
-
+<p><picture><source media="(max-width: 767px)" srcset=".github/how-phone.webp"><img src=".github/how.webp" width="100%" alt="The comments are on the post behind the ad, not on the ad: the ad, resolve, page post, comments, allow rules, seven kinds, hide, keep"></picture></p>
 
 ## Every verdict states a reason
 
 ```bash
-python3 scripts/modrules.py test comments.csv
+python3 scripts/modrules.py test templates/comments.example.csv
 ```
 ```
 WOULD HIDE             Buy cheap followers at crypto-x(dot)com now
@@ -82,8 +55,7 @@ WOULD KEEP             Servizio PESSIMO non comprate qui
 This is a dry run. Nothing was sent anywhere.
 ```
 
-The two complaints stay visible. No rule matches them, and a moderation tool has no
-business hiding a comment it cannot give a reason for.
+The two complaints stay visible, because no rule matches them.
 
 ## Where ad comments actually live
 
@@ -100,8 +72,8 @@ the same creative are a separate thread reached through the Instagram media id.
 
 ## Allow rules run first, always
 
-An allow list that can be outranked by a higher-priority hide rule is not an allow list.
-This ordering is why a customer cannot be hidden by a rule someone added in a hurry.
+If a hide rule with a higher priority could win, the allow list would protect nobody. This
+ordering is why a customer cannot be hidden by a rule someone added in a hurry.
 
 ## Dry run, then flag, then hide
 
@@ -112,48 +84,45 @@ Skipping that is how a moderation tool hides its first customer.
 ## A working implementation
 
 [CommentHide](https://github.com/Hiberius/commenthide-facebook-comment-moderation) is the
-full thing: a single Cloudflare Worker with D1, a dashboard, a dry-run inspector and
+complete tool: a single Cloudflare Worker with D1, a dashboard, a dry-run inspector and
 one-click undo, MIT. This skill is the reasoning behind it, usable on any stack.
 
+## Install
 
-## Documentation
+One skill:
 
-- [`SKILL.md`](SKILL.md) — the skill itself, what the agent reads
-- [`references/rule-design.md`](references/rule-design.md) — the seven kinds, ordering, tuning for lead gen, competitor poaching, false positive discipline
-- [`references/meta-graph-comments.md`](references/meta-graph-comments.md) — dark posts, hide against delete, pagination, rate limits, token handling
+```bash
+npx skills add Hiberius/ad-comment-moderation
+```
 
-
-## Related skills
-
-- **[whatsapp-receptionist-builder](https://github.com/Hiberius/whatsapp-receptionist-builder)** — the other side of a Meta presence: the conversation
-- **[invisible-text-forensics](https://github.com/Hiberius/invisible-text-forensics)** — what can be hidden inside a comment you feed to a model
-- **[cpa-profit-ops](https://github.com/Hiberius/cpa-profit-ops)** — the campaigns whose comments these are
-
-All ten in one install:
+Or all ten, from inside Claude Code:
 
 ```
 /plugin marketplace add Hiberius/hiberius-skills
 ```
 
+## Documentation
 
-## Work with me
+- [`SKILL.md`](SKILL.md): the skill itself, what the agent reads
+- [`references/rule-design.md`](references/rule-design.md): the seven kinds, ordering, tuning for lead gen, competitor poaching, false positive discipline
+- [`references/meta-graph-comments.md`](references/meta-graph-comments.md): dark posts, hide against delete, pagination, rate limits, token handling
 
-I build the systems these skills came out of: performance marketing infrastructure,
-lead pipelines, ad account tooling, internal automation, and products on the Cloudflare
-edge stack. If you need something like this built properly, I take on freelance and
-contract work.
+## Related skills
 
-**[Christian Calabro — github.com/Hiberius](https://github.com/Hiberius)**
+- **[whatsapp-receptionist-builder](https://github.com/Hiberius/whatsapp-receptionist-builder)**: the other side of a Meta presence: the conversation
+- **[invisible-text-forensics](https://github.com/Hiberius/invisible-text-forensics)**: what can be hidden inside a comment you feed to a model
+- **[cpa-profit-ops](https://github.com/Hiberius/cpa-profit-ops)**: the campaigns whose comments these are
 
-Performance marketing · media buying · TypeScript · Cloudflare Workers · Next.js · Python
+## Who makes this
 
----
+[Generation L](https://generationl.agency/?utm_source=github&utm_campaign=ad-comment-moderation) is a lead generation agency in València, run by Christian Calabrò, in design and marketing since 2009. We draw the ads, build the pages and write the code. If you would rather not think about comments at all, we run Facebook and Instagram ads for businesses.
+
+**[Get a proposal](https://generationl.agency/get-a-proposal?utm_source=github&utm_campaign=ad-comment-moderation)** or write to [christian@generationl.agency](mailto:christian@generationl.agency). Christian answers.
 
 ## Contributing
 
-Issues and pull requests welcome. The rule for a change to the skill itself: it has to
-be something you learned by getting it wrong once, not something you read in the docs.
+Issues and pull requests are welcome.
 
 ## License
 
-MIT. No network calls, no telemetry, no dependencies.
+MIT.
